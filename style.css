@@ -961,7 +961,37 @@ footer {
         font-size: 12px;
     }
    }
-/* Fix order cards */
+/* Fix popular cuisine images */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+.category img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+}
+
+.category p {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* Fix order card images */
 .order-section {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -971,25 +1001,22 @@ footer {
 .order-card {
     min-width: 0;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
 .order-image {
     width: 100%;
     height: 200px;
-    flex-shrink: 0;
     overflow: hidden;
 }
 
 .order-image img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
-/* Fix restaurant cards */
+/* Fix restaurant image cards */
 .restaurant-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -999,62 +1026,37 @@ footer {
 .restaurant-card {
     min-width: 0;
     overflow: hidden;
-    position: relative;
 }
 
 .restaurant-image {
     width: 100%;
     height: 220px;
-    position: relative;
-    overflow: hidden;
     background-size: cover;
     background-position: center;
-}
-
-/* Fix cuisine images */
-.categories {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.category-img {
-    width: 100px;
-    height: 100px;
-    overflow: hidden;
-    border-radius: 50%;
-    margin: auto;
-}
-
-.category-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    position: relative;
 }
 
 /* Responsive layout */
 @media (max-width: 768px) {
-    .order-section {
-        grid-template-columns: 1fr;
+    .categories {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .restaurant-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .categories {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    .order-section {
+        grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 480px) {
-    .restaurant-grid {
-        grid-template-columns: 1fr;
-    }
-
     .categories {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-}
 
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+    }
+}
